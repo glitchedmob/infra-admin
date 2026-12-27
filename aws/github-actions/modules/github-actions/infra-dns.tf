@@ -2,7 +2,7 @@ locals {
   dns_github_subject      = "repo:glitchedmob@9029666/infra-dns@1191350100"
   dns_github_main_subject = "${local.dns_github_subject}:ref:refs/heads/main"
 
-  dns_ses_identity_arn = "arn:aws:ses:${var.aws_region}:${data.aws_caller_identity.current.account_id}:identity/levizitting.com"
+  dns_ses_identity_arn = "arn:aws:ses:${var.aws_region}:${data.aws_caller_identity.current.account_id}:identity/${var.ses_sender.domain}"
 }
 
 resource "aws_iam_role" "github_actions_dns" {

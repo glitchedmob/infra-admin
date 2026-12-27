@@ -1,13 +1,13 @@
 locals {
-  vm_workloads_parameter_reader_user_arn_pattern = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/vm-workloads/lz/*"
+  vm_workloads_parameter_reader_user_arn_pattern = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user${var.workload_paths.vm_workloads_policy_path}*"
   vm_workloads_github_subject                    = "repo:glitchedmob@9029666/infra-vm-workloads@1191316259"
   vm_workloads_github_main_subject               = "${local.vm_workloads_github_subject}:ref:refs/heads/main"
 
   vm_workloads_owned_ssm_parameter_arns = [
-    "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/lz/infra-vm-workloads/*",
+    "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.workload_paths.vm_workloads_parameter_path}/*",
   ]
 
-  vm_workloads_workload_role_arn_pattern = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/lz-k3s/*"
+  vm_workloads_workload_role_arn_pattern = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role${var.workload_paths.k3s_policy_path}*"
 }
 
 resource "aws_iam_role" "github_actions_vm_workloads" {

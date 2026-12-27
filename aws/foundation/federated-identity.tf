@@ -1,5 +1,5 @@
 resource "aws_iam_openid_connect_provider" "lz_k3s" {
-  url = "https://k8s-oidc-lz.levizitting.com"
+  url = "https://${var.foundation.k3s_oidc_issuer}"
 
   client_id_list = [
     "sts.amazonaws.com"
@@ -12,8 +12,8 @@ resource "aws_iam_openid_connect_provider" "lz_k3s" {
 }
 
 resource "aws_iam_policy" "lz_k3s_kubernetes_workload_boundary" {
-  name        = "LZK3sKubernetesWorkloadBoundary"
-  path        = "/lz-k3s/"
+  name        = var.foundation.k3s_workload_boundary_name
+  path        = var.foundation.k3s_policy_path
   description = "Require LZ K3s workload roles to be used only by Kubernetes service accounts"
 
   policy = jsonencode({
@@ -43,7 +43,7 @@ resource "aws_iam_policy" "lz_k3s_kubernetes_workload_boundary" {
         Resource = "*"
         Condition = {
           StringNotLike = {
-            "k8s-oidc-lz.levizitting.com:sub" = "system:serviceaccount:*:*"
+            "${var.foundation.k3s_oidc_issuer}:sub" = "system:serviceaccount:*:*"
           }
         }
       },
@@ -54,7 +54,7 @@ resource "aws_iam_policy" "lz_k3s_kubernetes_workload_boundary" {
         Resource = "*"
         Condition = {
           StringNotEquals = {
-            "k8s-oidc-lz.levizitting.com:aud" = "sts.amazonaws.com"
+            "${var.foundation.k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
           }
         }
       },
