@@ -2,9 +2,10 @@ terraform_binary = "tofu"
 
 locals {
   state_keys = {
-    "aws/core"           = "aws-global/terraform.tfstate"
+    "aws/foundation"     = "aws-global/terraform.tfstate"
     "aws/github-actions" = "admin/aws/github-actions/terraform.tfstate"
     "aws/ses"            = "admin/aws/ses/terraform.tfstate"
+    "gcp/tip-calculator" = "gcp-core/terraform.tfstate"
     "github"             = "admin/github/terraform.tfstate"
   }
 }

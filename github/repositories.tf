@@ -5,7 +5,7 @@ import {
 
 resource "github_repository" "infra_admin" {
   name        = "infra-admin"
-  description = "LZ AWS and GitHub administration with OpenTofu and Terragrunt"
+  description = "LZ AWS, GCP and GitHub administration with OpenTofu and Terragrunt"
   visibility  = "public"
 
   has_issues   = true

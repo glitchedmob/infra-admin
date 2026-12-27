@@ -1,5 +1,5 @@
-variable "core" {
-  description = "State and workload identifiers from aws/core."
+variable "foundation" {
+  description = "State and workload identifiers from aws/foundation."
   type = object({
     vm_workloads_parameter_reader_boundary_arn = string
     lz_k3s_oidc_provider_arn                   = string
