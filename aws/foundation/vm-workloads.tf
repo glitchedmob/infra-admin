@@ -1,6 +1,6 @@
 resource "aws_iam_policy" "vm_workloads_parameter_reader_boundary" {
-  name        = "VMWorkloadsParameterReaderBoundary"
-  path        = "/vm-workloads/lz/"
+  name        = var.foundation.vm_workloads_parameter_reader_boundary_name
+  path        = var.foundation.vm_workloads_policy_path
   description = "Limit repository-owned parameter readers to the VM workload parameter prefix"
 
   policy = jsonencode({
@@ -10,7 +10,7 @@ resource "aws_iam_policy" "vm_workloads_parameter_reader_boundary" {
         Sid      = "ReadRepositoryParameters"
         Effect   = "Allow"
         Action   = "ssm:GetParameter"
-        Resource = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/lz/infra-vm-workloads/*"
+        Resource = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.foundation.vm_workloads_parameter_path}/*"
       },
     ]
   })

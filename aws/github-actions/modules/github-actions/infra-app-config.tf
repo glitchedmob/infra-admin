@@ -9,14 +9,14 @@ locals {
   app_config_read_ssm_parameter_arns = concat(
     local.app_config_owned_ssm_parameter_arns,
     [
-      "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/lz/infra-vm-workloads/dex-openbao-client-secret",
+      "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.workload_paths.vm_workloads_parameter_path}/dex-openbao-client-secret",
     ]
   )
 
-  app_config_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/levizitting-com/LevizittingComSESSender"
+  app_config_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/${var.ses_sender.path}/${var.ses_sender.policy_name}"
   app_config_ses_user_arns = [
-    "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/applications/levizitting-com/sparky-ses-smtp",
-    "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/applications/levizitting-com/zitadel-ses-smtp",
+    "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/applications/${var.ses_sender.path}/sparky-ses-smtp",
+    "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/applications/${var.ses_sender.path}/zitadel-ses-smtp",
   ]
 }
 
@@ -122,7 +122,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
             "token.actions.githubusercontent.com:sub" = local.app_config_github_main_subject
           }
           StringLike = {
-            "aws:RequestTag/SESFromAddress" = "*@levizitting.com"
+            "aws:RequestTag/SESFromAddress" = "*@${var.ses_sender.domain}"
           }
           Null = {
             "aws:RequestTag/Application" = "false"
@@ -161,7 +161,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
             "aws:RequestTag/ManagedBy" = "OpenTofu"
           }
           StringLikeIfExists = {
-            "aws:RequestTag/SESFromAddress" = "*@levizitting.com"
+            "aws:RequestTag/SESFromAddress" = "*@${var.ses_sender.domain}"
           }
         }
       },
@@ -182,7 +182,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
             "token.actions.githubusercontent.com:sub" = local.app_config_github_main_subject
           }
           StringLike = {
-            "iam:ResourceTag/SESFromAddress" = "*@levizitting.com"
+            "iam:ResourceTag/SESFromAddress" = "*@${var.ses_sender.domain}"
           }
           Null = {
             "iam:ResourceTag/Application" = "false"
@@ -205,7 +205,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
             "token.actions.githubusercontent.com:sub" = local.app_config_github_main_subject
           }
           StringLike = {
-            "iam:ResourceTag/SESFromAddress" = "*@levizitting.com"
+            "iam:ResourceTag/SESFromAddress" = "*@${var.ses_sender.domain}"
           }
           Null = {
             "iam:ResourceTag/Application" = "false"
@@ -222,7 +222,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
             "aws:RequestTag/SESFromAddress" = "false"
           }
           StringNotLike = {
-            "aws:RequestTag/SESFromAddress" = "*@levizitting.com"
+            "aws:RequestTag/SESFromAddress" = "*@${var.ses_sender.domain}"
           }
         }
       },

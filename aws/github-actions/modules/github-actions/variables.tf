@@ -37,3 +37,19 @@ variable "state_lock_table_arn" {
   description = "ARN of the shared OpenTofu state lock table."
   type        = string
 }
+
+variable "workload_paths" {
+  type = object({
+    k3s_policy_path             = string
+    vm_workloads_policy_path    = string
+    vm_workloads_parameter_path = string
+  })
+}
+
+variable "ses_sender" {
+  type = object({
+    domain      = string
+    path        = string
+    policy_name = string
+  })
+}

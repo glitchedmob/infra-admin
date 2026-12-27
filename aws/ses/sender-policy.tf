@@ -1,10 +1,6 @@
 locals {
   application_ses_senders = {
-    levizitting_com = {
-      domain      = local.ses_email_identity
-      path        = "levizitting-com"
-      policy_name = "LevizittingComSESSender"
-    }
+    levizitting_com = var.ses_sender
   }
 }
 

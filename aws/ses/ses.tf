@@ -1,5 +1,5 @@
 locals {
-  ses_email_identity   = "levizitting.com"
+  ses_email_identity   = var.ses_sender.domain
   ses_mail_from_domain = "bounce.${local.ses_email_identity}"
 }
 
