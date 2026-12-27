@@ -10,7 +10,7 @@ state ownership has been transferred and verified.
 
 | Unit | Responsibility |
 | --- | --- |
-| `aws/foundation` | S3 state storage, DynamoDB locking, Identity Center and workload federation |
+| `aws/foundation` | S3 state storage, S3 and DynamoDB locking, Identity Center and workload federation |
 | `aws/github-actions` | GitHub OIDC and AWS permissions for existing deployment workflows |
 | `aws/ses` | SES account settings, domain identity and shared sender policy |
 | `gcp/tip-calculator` | Existing Google Cloud project, Firebase registrations and selected APIs |
