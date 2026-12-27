@@ -1,15 +1,3 @@
-resource "aws_iam_openid_connect_provider" "github_actions" {
-  url = "https://token.actions.githubusercontent.com"
-
-  client_id_list = [
-    "sts.amazonaws.com"
-  ]
-
-  tags = {
-    ManagedBy = "OpenTofu"
-  }
-}
-
 resource "aws_iam_openid_connect_provider" "lz_k3s" {
   url = "https://k8s-oidc-lz.levizitting.com"
 

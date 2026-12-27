@@ -1,25 +1,26 @@
-# infra-aws-core
+# infra-admin
 
-Provisions LZ shared AWS foundation resources, including remote state backend, CI access roles, and account access baseline.
+OpenTofu and Terragrunt manage LZ's AWS account and GitHub repositories.
 
-## Scope
-- Owns: S3 + DynamoDB backend resources used by OpenTofu/Terraform state.
-- Owns: GitHub Actions OIDC trust and IAM role/policies for infrastructure automation.
-- Owns: AWS IAM Identity Center groups, permission sets, and account assignments.
+**Migration in progress.** `infra-aws-core` still owns the live AWS state.
+Do not apply this checkout. The original state still contains the roles and SES
+resources that now have separate configurations. Plans against it can propose
+deleting them. Keep the temporary apply and destroy guard in `root.hcl` until
+state ownership has been transferred and verified.
 
-## Structure
-- `src/tf/`: OpenTofu resources for backend, IAM/OIDC, and Identity Center.
-- `.github/workflows/`: Validation workflow for Terraform/OpenTofu changes.
+| Unit | Responsibility |
+| --- | --- |
+| `aws/core` | S3 state storage, DynamoDB locking, Identity Center and workload federation |
+| `aws/github-actions` | GitHub OIDC and AWS permissions for existing deployment workflows |
+| `aws/ses` | SES account settings, domain identity and shared sender policy |
+| `github` | GitHub repository administration, starting with this repository |
 
-## Run
-```bash
-make help
-make tf-init
-make tf-plan
-make tf-apply
-make tf-output
+From the repository root, inspect the units and validate without backend access:
+
+```sh
+terragrunt list --as plan
+terragrunt hcl fmt --check
+tofu fmt -check -recursive
+terragrunt run --all -- init -backend=false -lockfile=readonly
+terragrunt run --all --no-auto-init -- validate
 ```
-
-## Operating constraints
-- Apply this repo before dependent stacks that use the shared backend and IAM role outputs.
-- Applies are manual/local; CI runs validation only.

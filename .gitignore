@@ -1,10 +1,13 @@
-# Environment files
-.envrc
-
-# Terraform
+.envrc.local
+.env
+.env.*
+.direnv/
+.terraform/
+.terragrunt-cache/
 *.tfstate
 *.tfstate.*
-.tfstate
-.tfplan
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
 *.log
-.terraform/
